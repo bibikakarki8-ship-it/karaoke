@@ -65,27 +65,13 @@ export function parseLrc(
     } else {
       timing = 'line'
 
-      const parts = row.text.split(/\s+/).filter(Boolean)
-
-      const totalDuration = end - row.start
-
-      const totalWeight = parts.reduce((sum, word) => sum + word.length, 0)
-
-      let currentTime = row.start
-
-      words = parts.map((word) => {
-        const wordDuration = totalDuration * (word.length / totalWeight)
-
-        const item: Word = {
-          text: word,
-          start: currentTime,
-          end: currentTime + wordDuration,
-        }
-
-        currentTime += wordDuration
-
-        return item
-      })
+      words = [
+        {
+          text: row.text,
+          start: row.start,
+          end,
+        },
+      ]
     }
     return { words, start: row.start, end }
   })
