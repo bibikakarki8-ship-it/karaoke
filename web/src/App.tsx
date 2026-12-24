@@ -91,8 +91,6 @@ function Content({
   const [onlineError, setOnlineError] = useState('')
   const [drafts, setDrafts] = useState<RecordingDraft[]>([])
 
-  const [onlineLyrics, setOnlineLyrics] = useState<OnlineTrack | null>(null)
-  const [selectedOnlineTrack, setSelectedOnlineTrack] = useState<OnlineTrack | null>(null)
   const [onlineKaraokeSong, setOnlineKaraokeSong] = useState<Song | null>(null)
   const [lyricsLoading, setLyricsLoading] = useState(false)
   const [lyricsError, setLyricsError] = useState('')
@@ -101,7 +99,7 @@ function Content({
   const [youtubeLoading, setYoutubeLoading] = useState(false)
   const [youtubeError, setYoutubeError] = useState('')
   const [selectedVideoId, setSelectedVideoId] = useState('')
-  const [youtubeTime, setYoutubeTime] = useState(0)
+
   const [youtubePlaying, setYoutubePlaying] = useState(false)
   const [youtubePlayer, setYoutubePlayer] = useState<any>(null)
   const playerSectionRef = useRef<HTMLDivElement>(null)
@@ -114,9 +112,6 @@ function Content({
       })
     }
   }, [onlineKaraokeSong, selectedVideoId])
-
-  const [uploadedAudioUrl, setUploadedAudioUrl] = useState('')
-  const [uploadedAudioName, setUploadedAudioName] = useState('')
 
   const [selected, setSelected] = useState(
     new URLSearchParams(location.search).get('song') || presets[0].id,
@@ -186,30 +181,9 @@ function Content({
     }
   }
 
-  function handleAudioUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0]
-
-    if (!file) return
-
-    if (!file.type.startsWith('audio/')) {
-      setLyricsError('Please select a valid audio file.')
-      return
-    }
-
-    const url = URL.createObjectURL(file)
-
-    setUploadedAudioUrl(url)
-    setUploadedAudioName(file.name)
-
-    setOnlineKaraokeSong((current) => (current ? { ...current, audioUrl: url } : current))
-  }
-
   async function handleSelectOnlineSong(track: OnlineTrack) {
-    setSelectedOnlineTrack(track)
-
     setLyricsLoading(true)
     setLyricsError('')
-    setOnlineLyrics(null)
 
     try {
       const result = await getOnlineSongLyrics(track.trackName, track.artistName)
@@ -218,8 +192,6 @@ function Content({
         setLyricsError('Lyrics not found for this song.')
         return
       }
-
-      setOnlineLyrics(result)
 
       if (!result.syncedLyrics) {
         setLyricsError(
@@ -273,8 +245,8 @@ function Content({
 
   function choose(id: string) {
     setOnlineKaraokeSong(null)
-    setOnlineLyrics(null)
-    setSelectedOnlineTrack(null)
+    // setOnlineLyrics(null)
+    // setSelectedOnlineTrack(null)
     setSelected(id)
     history.replaceState(null, '', `/?song=${encodeURIComponent(id)}`)
   }
@@ -577,9 +549,6 @@ function Content({
                 onPlay={() => setYoutubePlaying(true)}
                 onPause={() => setYoutubePlaying(false)}
                 onEnd={() => setYoutubePlaying(false)}
-                onStateChange={(event) => {
-                  setYoutubeTime(event.target.getCurrentTime())
-                }}
               />
             </div>
           )}

@@ -128,8 +128,6 @@ export function Player({
     current = song.lines[index]
   const next = index < 0 ? song.lines.find((l) => l.start > lyricTime) : song.lines[index + 1]
 
-  const currentWord = current?.words.find((word) => lyricTime >= word.start && lyricTime < word.end)
-
   const toggle = async () => {
     if (youtubePlayer) {
       const state = youtubePlayer.getPlayerState()
