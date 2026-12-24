@@ -21,7 +21,7 @@ export function Player({
 }: {
   song: Song
   youtubePlayer?: YouTubeController | null
-   youtubePlaying?: boolean
+  youtubePlaying?: boolean
 }) {
   const hasAudio = Boolean(song.audioUrl)
   const audio = useRef<HTMLAudioElement>(null),
@@ -32,11 +32,11 @@ export function Player({
     [offset, setOffset] = useState(0),
     [rate, setRate] = useState(1)
 
-    useEffect(() => {
-  if (youtubePlayer) {
-    setPlaying(youtubePlaying)
-  }
-}, [youtubePlayer, youtubePlaying])
+  useEffect(() => {
+    if (youtubePlayer) {
+      setPlaying(youtubePlaying)
+    }
+  }, [youtubePlayer, youtubePlaying])
 
   const [mode, setMode] = useState<'play' | 'listen'>('play'),
     [test, setTest] = useState(''),
@@ -56,13 +56,13 @@ export function Player({
     setPlaybackUrl('')
     setRecordingError('')
     if (!song.audioUrl) {
-  setRecordingError('Karaoke instrumental audio is not connected yet.')
+      setRecordingError('Karaoke instrumental audio is not connected yet.')
 
-  return () => {
-    controller.abort()
-    element?.pause()
-  }
-}
+      return () => {
+        controller.abort()
+        element?.pause()
+      }
+    }
     // The static host does not support byte ranges. A local Blob gives the
     // media element a complete seekable recording, including before first play.
     if (song.audioUrl.startsWith('blob:')) setPlaybackUrl(song.audioUrl)
@@ -97,10 +97,10 @@ export function Player({
       //  if (audio.current) setTime(audio.current.currentTime)
 
       if (youtubePlayer) {
-  setTime(youtubePlayer.getCurrentTime())
-} else if (audio.current) {
-  setTime(audio.current.currentTime)
-}
+        setTime(youtubePlayer.getCurrentTime())
+      } else if (audio.current) {
+        setTime(audio.current.currentTime)
+      }
       if (playing || (result.state === 'matched' && observedAt - result.at < 1700)) {
         id = requestAnimationFrame(frame)
       }
@@ -128,24 +128,20 @@ export function Player({
     current = song.lines[index]
   const next = index < 0 ? song.lines.find((l) => l.start > lyricTime) : song.lines[index + 1]
 
-  const currentWord =
-  current?.words.find(
-    (word) => lyricTime >= word.start && lyricTime < word.end,
-  )
+  const currentWord = current?.words.find((word) => lyricTime >= word.start && lyricTime < word.end)
 
   const toggle = async () => {
-
-      if (youtubePlayer) {
+    if (youtubePlayer) {
       const state = youtubePlayer.getPlayerState()
 
-    if (state === 1) {
-      youtubePlayer.pauseVideo()
-    } else {
-      youtubePlayer.playVideo()
-    }
+      if (state === 1) {
+        youtubePlayer.pauseVideo()
+      } else {
+        youtubePlayer.playVideo()
+      }
 
-    return
-  }
+      return
+    }
 
     if (!audio.current) return
     try {
@@ -156,12 +152,11 @@ export function Player({
     }
   }
   const seek = (t: number) => {
-
-     if (youtubePlayer) {
-    youtubePlayer.seekTo(t, true)
-    setTime(t)
-    return
-  }
+    if (youtubePlayer) {
+      youtubePlayer.seekTo(t, true)
+      setTime(t)
+      return
+    }
 
     if (audio.current && recordingReady) {
       audio.current.currentTime = t
@@ -250,7 +245,7 @@ export function Player({
           ▶ Play & sing
         </button>
         <button
-        disabled={!hasAudio}
+          disabled={!hasAudio}
           aria-pressed={mode === 'listen'}
           onClick={() => {
             audio.current?.pause()
@@ -351,12 +346,6 @@ export function Player({
         }
       />
 
-
-   
-
-
-
-
       {hasAudio && recordingError && (
         <div role="alert" className="error-box">
           {recordingError}{' '}
@@ -370,7 +359,17 @@ export function Player({
             disabled={!youtubePlayer && !recordingReady}
             onClick={() => void toggle()}
           >
-            {  youtubePlayer? playing? 'Ⅱ Pause music': '▶ Play music': !hasAudio ? 'Lyrics only': !recordingReady ? 'Loading recording…' : playing ? 'Ⅱ Pause' : '▶ Play song'}
+            {youtubePlayer
+              ? playing
+                ? 'Ⅱ Pause music'
+                : '▶ Play music'
+              : !hasAudio
+                ? 'Lyrics only'
+                : !recordingReady
+                  ? 'Loading recording…'
+                  : playing
+                    ? 'Ⅱ Pause'
+                    : '▶ Play song'}
           </button>
           <label className="seek-label">
             <span className="sr-only">Song position</span>
@@ -425,9 +424,7 @@ export function Player({
       <div className="fine-controls">
         <label>
           Lyric adjustment
-           <button onClick={() => setOffset((v) => Math.max(-15, v - 0.5))}>
-      −
-    </button>
+          <button onClick={() => setOffset((v) => Math.max(-15, v - 0.5))}>−</button>
           <input
             aria-label="Lyric adjustment in seconds"
             type="number"
@@ -437,9 +434,7 @@ export function Player({
             value={offset}
             onChange={(e) => setOffset(Math.max(-15, Math.min(15, Number(e.target.value))))}
           />
-           <button onClick={() => setOffset((v) => Math.min(15, v + 0.5))}>
-      +
-    </button>
+          <button onClick={() => setOffset((v) => Math.min(15, v + 0.5))}>+</button>
           seconds
         </label>
         <button
@@ -468,23 +463,23 @@ export function Player({
         ))}
       </details>
       {hasAudio && (
-      <details className="panel">
-        <summary>Recording & matching check</summary>
-        <p>{song.credit ?? 'Your own recording and lyrics, stored in this browser.'}</p>
-        <p>
-          Matching needs several seconds of audible, distinctive music. Identical repeated passages,
-          changed arrangements, loud vocals, or a different recording can prevent a reliable match.
-          If the position is uncertain, highlighting waits.
-        </p>
-        <button disabled={testing} onClick={() => void checkSample()}>
-          {testing ? 'Checking…' : 'Test a mid-song excerpt'}
-        </button>
-        <p role="status">{test}</p>
-        <a href={song.audioUrl} download={`${song.id}.wav`}>
-          Download associated recording
-        </a>
-      </details>
-)}
+        <details className="panel">
+          <summary>Recording & matching check</summary>
+          <p>{song.credit ?? 'Your own recording and lyrics, stored in this browser.'}</p>
+          <p>
+            Matching needs several seconds of audible, distinctive music. Identical repeated
+            passages, changed arrangements, loud vocals, or a different recording can prevent a
+            reliable match. If the position is uncertain, highlighting waits.
+          </p>
+          <button disabled={testing} onClick={() => void checkSample()}>
+            {testing ? 'Checking…' : 'Test a mid-song excerpt'}
+          </button>
+          <p role="status">{test}</p>
+          <a href={song.audioUrl} download={`${song.id}.wav`}>
+            Download associated recording
+          </a>
+        </details>
+      )}
     </>
   )
 }

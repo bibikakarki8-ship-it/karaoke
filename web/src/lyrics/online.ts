@@ -1,4 +1,3 @@
-
 export type OnlineTrack = {
   id: number
   trackName: string
@@ -10,9 +9,7 @@ export type OnlineTrack = {
   syncedLyrics: string | null
 }
 
-export async function searchOnlineSongs(
-  query: string,
-): Promise<OnlineTrack[]> {
+export async function searchOnlineSongs(query: string): Promise<OnlineTrack[]> {
   const keyword = query.trim()
 
   if (!keyword) return []
@@ -39,9 +36,6 @@ export async function searchOnlineSongs(
   return data as OnlineTrack[]
 }
 
-
-
-
 export async function getOnlineSongLyrics(
   trackName: string,
   artistName: string,
@@ -51,9 +45,7 @@ export async function getOnlineSongLyrics(
     artist_name: artistName,
   })
 
-  const response = await fetch(
-    `https://lrclib.net/api/get?${params.toString()}`,
-  )
+  const response = await fetch(`https://lrclib.net/api/get?${params.toString()}`)
 
   if (response.status === 404) return null
 
@@ -64,10 +56,6 @@ export async function getOnlineSongLyrics(
   return (await response.json()) as OnlineTrack
 }
 
-
-
-
-
 export type YouTubeVideo = {
   videoId: string
   title: string
@@ -75,9 +63,7 @@ export type YouTubeVideo = {
   thumbnail: string
 }
 
-export async function searchYouTubeVideos(
-  query: string,
-): Promise<YouTubeVideo[]> {
+export async function searchYouTubeVideos(query: string): Promise<YouTubeVideo[]> {
   const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY
 
   if (!apiKey) {
@@ -92,9 +78,7 @@ export async function searchYouTubeVideos(
     key: apiKey,
   })
 
-  const response = await fetch(
-    `https://www.googleapis.com/youtube/v3/search?${params.toString()}`,
-  )
+  const response = await fetch(`https://www.googleapis.com/youtube/v3/search?${params.toString()}`)
 
   if (!response.ok) {
     throw new Error('YouTube search failed. Please try again.')

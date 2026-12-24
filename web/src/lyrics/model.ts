@@ -41,7 +41,7 @@ export function parseLrc(
     }
   }
   rows.sort((a, b) => a.start - b.start)
-  if (!rows.length){
+  if (!rows.length) {
     throw new Error('No timed lyrics found. Use [00:12.00]line text, or tap to time plain lyrics.')
   }
   let timing: 'word' | 'line' = 'word'
@@ -49,17 +49,17 @@ export function parseLrc(
     let end = rows[i + 1]?.start ?? duration
     const matches = [...row.text.matchAll(/<(\d+:\d{2}(?:\.\d+)?)>([^<]*)/g)]
     if (matches.length && !matches.at(-1)![2].trim()) {
-    end = Math.min(end, stamp(matches.at(-1)![1]))
+      end = Math.min(end, stamp(matches.at(-1)![1]))
     }
-    
-    let words:Word[]
-    
-     if (matches.length) {
-      words = matches
-      .filter((m) => m[2].trim())
-          .map((m) => ({ text: m[2].trim(), start: stamp(m[1]), end: 0 }))
 
-    words.forEach((word, j) => {
+    let words: Word[]
+
+    if (matches.length) {
+      words = matches
+        .filter((m) => m[2].trim())
+        .map((m) => ({ text: m[2].trim(), start: stamp(m[1]), end: 0 }))
+
+      words.forEach((word, j) => {
         word.end = words[j + 1]?.start ?? end
       })
     } else {
@@ -69,16 +69,12 @@ export function parseLrc(
 
       const totalDuration = end - row.start
 
-      const totalWeight = parts.reduce(
-        (sum, word) => sum + word.length,
-        0,
-      )
+      const totalWeight = parts.reduce((sum, word) => sum + word.length, 0)
 
       let currentTime = row.start
 
-      words= parts.map((word) => {
-        const wordDuration =
-          totalDuration * (word.length / totalWeight)
+      words = parts.map((word) => {
+        const wordDuration = totalDuration * (word.length / totalWeight)
 
         const item: Word = {
           text: word,
@@ -91,9 +87,9 @@ export function parseLrc(
         return item
       })
     }
-       return { words, start: row.start, end }
+    return { words, start: row.start, end }
   })
-       validateLines(lines, duration)
+  validateLines(lines, duration)
 
   return { lines, timing }
 }

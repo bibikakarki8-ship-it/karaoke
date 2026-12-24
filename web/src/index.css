@@ -238,7 +238,7 @@
 .song-list button {
   width: 100%;
   display: grid;
-   
+
   grid-template-columns: 24px 1fr 12px;
   gap: 0.5rem;
   text-align: left;
@@ -728,8 +728,6 @@ input[type='file'] {
     overflow-x: auto;
     margin-top: 0.8rem;
     padding-bottom: 0.2rem;
-    
-
   }
   .song-list button {
     display: flex;
@@ -866,9 +864,6 @@ input[type='file'] {
   }
 }
 
-
-
-
 /* Mobile navigation drawer */
 @media (max-width: 639px) {
   .fas-nav__list {
@@ -902,10 +897,6 @@ input[type='file'] {
   }
 }
 
-
-
-
-
 /* Keep navbar above scrolling content */
 header:has(> .fas-nav) {
   position: sticky;
@@ -915,18 +906,12 @@ header:has(> .fas-nav) {
   isolation: isolate;
 }
 
-
-
-
 /* Prevent footer from covering page content */
 footer[data-fas-status-bar] {
   position: static;
   z-index: auto;
   margin-top: 1.5rem;
 }
-
-
-
 
 .song-search {
   margin: 1rem 0;
@@ -948,9 +933,6 @@ footer[data-fas-status-bar] {
   outline-offset: 2px;
 }
 
-
-
-
 .music-control-button {
   width: 52px;
   height: 52px;
@@ -965,9 +947,6 @@ footer[data-fas-status-bar] {
   justify-content: center;
   margin: 12px auto;
 }
-
-
-
 
 /* Responsive YouTube player */
 .youtube-player {
@@ -1007,7 +986,6 @@ footer[data-fas-status-bar] {
   }
 }
 
-
 /* YouTube karaoke results */
 .youtube-results {
   display: grid;
@@ -1023,7 +1001,8 @@ footer[data-fas-status-bar] {
   font-weight: 700;
   margin: 0 0 4px;
   color: inherit;
-} */
+}
+*/
 
 /* Video cards */
 .youtube-results button {
@@ -1040,7 +1019,9 @@ footer[data-fas-status-bar] {
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.2s ease,
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
@@ -1135,11 +1116,6 @@ footer[data-fas-status-bar] {
   scroll-margin-top: 24px;
 }
 
-
-
-
-
-
 /* Mobile: give the player the full available width */
 @media (max-width: 600px) {
   .sing-layout {
@@ -1168,30 +1144,27 @@ footer[data-fas-status-bar] {
   }
 }
 
-  .youtube-player > div,
-  .youtube-player iframe {
-    width: 100% !important;
-    height: auto !important;
-    aspect-ratio: 16 / 9;
-  }
+.youtube-player > div,
+.youtube-player iframe {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}
 
-  .youtube-player iframe {
-    height: auto !important;
-  }
-
+.youtube-player iframe {
+  height: auto !important;
+}
 
 /* Laptop: keep the player compact */
- 
+
 @media (min-width: 1000px) {
   .youtube-player {
     max-width: 480px;
   }
-} 
-
-
+}
 
 /* Laptop and desktop: 2 karaoke cards per row */
- @media (min-width: 601px) {
+@media (min-width: 601px) {
   .youtube-results {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 850px;
@@ -1209,4 +1182,4 @@ footer[data-fas-status-bar] {
   .youtube-results button strong {
     font-size: 14px;
   }
-} 
+}
